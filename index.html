@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌎 Vocabulary & Sentence Challenge</title>
+<!-- Google Fonts: Fredoka -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #4361ee;
+    --primary-dark: #3f37c9;
+    --secondary: #4cc9f0;
+    --success: #2ec4b6;
+    --danger: #e63946;
+    --warning: #ffb703;
+    --bg-main: #1d4ed8;
+    --card-bg: rgba(30, 41, 59, 0.9);
+    --card-border: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --team-a: #3b82f6;
+    --team-b: #ef4444;
+    --radius-lg: 26px;
+    --radius-md: 18px;
+    --default-kid-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='65%25' stop-color='%23bae6fd'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='1380' cy='150' r='85' fill='%23fde047'/%3E%3Ccircle cx='1380' cy='150' r='115' fill='%23fef08a' opacity='0.4'/%3E%3Cg fill='%23ffffff' opacity='0.9'%3E%3Ccircle cx='260' cy='180' r='55'/%3E%3Ccircle cx='320' cy='165' r='70'/%3E%3Ccircle cx='390' cy='185' r='50'/%3E%3Ccircle cx='880' cy='130' r='45'/%3E%3Ccircle cx='935' cy='115' r='60'/%3E%3Ccircle cx='995' cy='135' r='45'/%3E%3C/g%3E%3Cpath d='M0,640 Q400,510 820,630 T1600,590 L1600,900 L0,900 Z' fill='%234ade80'/%3E%3Cpath d='M0,710 Q520,610 1050,720 T1600,680 L1600,900 L0,900 Z' fill='%2322c55e'/%3E%3Cpath d='M0,790 Q700,730 1600,800 L1600,900 L0,900 Z' fill='%2316a34a'/%3E%3C/svg%3E");
+    --home-bg: var(--default-kid-bg);
+    --gameplay-bg: var(--default-kid-bg);
+  }
+
+  * { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    user-select: none; 
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  
+  body {
+    font-family: 'Fredoka', cursive, sans-serif;
+    background-color: var(--bg-main);
+    background-image: var(--home-bg);
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    background-size: cover;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    transition: background-image 0.3s ease;
+  }
+
+  body.gameplay-active {
+    background-image: var(--gameplay-bg);
+  }
+
+  /* Header & Top Bar */
+  header {
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid rgba(76, 201, 240, 0.45);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .nav-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #7dd3fc;
+    text-shadow: 0 0 12px rgba(76, 201, 240, 0.75);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .top-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Fredoka', cursive, sans-serif;
+    background: #334155;
+    color: var(--text-main);
+    border: 2px solid transparent;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(0.8);
+  }
+
+  .btn-primary { background: var(--primary); }
+  .btn-success { background: var(--success); color: #000; }
+  .btn-danger { background: var(--danger); }
+  .btn-warning { background: var(--warning); color: #000; }
+  .btn-sm { padding: 6px 12px; font-size: 0.85rem; border-radius: 10px; }
+  .btn-lg { padding: 18px 34px; font-size: 1.35rem; border-radius: var(--radius-lg); }
+
+  /* Main Container */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    max-width: 1480px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .screen {
+    width: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .screen.active { display: flex; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Bigger Question / Visual Card Container Styling */
+  .flag-container {
+    width: 440px;
+    height: 290px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(76, 201, 240, 0.35);
+    border: 5px solid #38bdf8;
+    background: #0f172a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 16px 0;
+  }
+
+  .flag-container.large {
+    width: 520px;
+    height: 345px;
+  }
+
+  .flag-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .text-prompt-box {
+    padding: 28px;
+    font-size: 2.75rem;
+    font-weight: 700;
+    color: var(--secondary);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* Bright & Luminous Title Tiles */
+  .home-title {
+    font-size: 3.1rem;
+    font-weight: 700;
+    text-align: center;
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(14, 116, 144, 0.92), rgba(30, 58, 138, 0.92), rgba(67, 56, 202, 0.92));
+    padding: 18px 42px;
+    border-radius: var(--radius-lg);
+    border: 4px solid #7dd3fc;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 16px rgba(255, 255, 255, 0.8), 0 0 30px rgba(56, 189, 248, 0.9);
+    box-shadow: 0 0 28px rgba(56, 189, 248, 0.75), inset 0 0 22px rgba(186, 230, 253, 0.35), 0 10px 25px rgba(0, 0, 0, 0.35);
+    animation: titleGlow 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes titleGlow {
+    from {
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.7), inset 0 0 18px rgba(186, 230, 253, 0.3), 0 10px 25px rgba(0, 0, 0, 0.35);
+      border-color: #7dd3fc;
+    }
+    to {
+      box-shadow: 0 0 38px rgba(125, 211, 252, 0.95), inset 0 0 28px rgba(224, 242, 254, 0.45), 0 10px 25px rgba(0, 0, 0, 0.35);
+      border-color: #fde047;
+    }
+  }
+
+  .home-subtitle {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #fef08a;
+    background: rgba(15, 23, 42, 0.84);
+    border: 2px solid rgba(253, 224, 71, 0.65);
+    padding: 8px 26px;
+    border-radius: 999px;
+    margin-bottom: 34px;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(253, 224, 71, 0.5);
+    box-shadow: 0 0 16px rgba(253, 224, 71, 0.3);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 22px;
+    width: 100%;
+    max-width: 1020px;
+  }
+
+  .menu-btn {
+    background: var(--card-bg);
+    border: 3px solid rgba(125, 211, 252, 0.45);
+    padding: 28px 24px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s ease;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), 0 0 12px rgba(56, 189, 248, 0.2);
+  }
+
+  .menu-btn:hover {
+    border-color: #fde047;
+    transform: translateY(-5px);
+    background: rgba(30, 58, 138, 0.94);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.4), 0 0 22px rgba(253, 224, 71, 0.55);
+  }
+
+  .menu-btn .icon { font-size: 3.3rem; }
+  .menu-btn .label { font-size: 1.4rem; font-weight: 700; text-align: center; }
+
+  /* Bigger Gameplay Info Bar */
+  .info-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1020px;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    padding: 16px 32px;
+    border-radius: var(--radius-md);
+    border: 3px solid rgba(125, 211, 252, 0.5);
+    margin-bottom: 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .info-item { display: flex; flex-direction: column; align-items: center; }
+  .info-label { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-value { font-size: 1.85rem; font-weight: 700; color: var(--secondary); text-shadow: 0 0 10px rgba(76, 201, 240, 0.45); }
+
+  /* Luminous Prompt & Section Title Pill */
+  .prompt-pill {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.9));
+    padding: 10px 28px;
+    border-radius: 999px;
+    border: 3px solid #7dd3fc;
+    text-shadow: 0 0 12px rgba(125, 211, 252, 0.75);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.55), inset 0 0 12px rgba(186, 230, 253, 0.25);
+    text-align: center;
+  }
+
+  /* Bigger Answer Options Grid & Tiles */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1020px;
+    margin-top: 14px;
+  }
+
+  .option-btn {
+    font-family: 'Fredoka', cursive, sans-serif;
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 4px solid rgba(125, 211, 252, 0.45);
+    padding: 26px 24px;
+    border-radius: var(--radius-lg);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 98px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.32);
+  }
+
+  .option-btn .sub-text { font-size: 1.05rem; color: var(--text-muted); font-weight: 500; margin-top: 5px; }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: #fde047;
+    background: rgba(30, 58, 138, 0.95);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4), 0 0 18px rgba(253, 224, 71, 0.5);
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .option-btn.correct { background: var(--success) !important; color: #000 !important; border-color: #ffffff !important; box-shadow: 0 0 24px rgba(46, 196, 182, 0.85); }
+  .option-btn.wrong { background: var(--danger) !important; color: #fff !important; border-color: #fecaca !important; box-shadow: 0 0 24px rgba(230, 57, 70, 0.85); }
+
+  /* Feedback Box */
+  .feedback-box {
+    min-height: 58px;
+    margin: 10px 0;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: rgba(15, 23, 42, 0.86);
+    border: 2px solid rgba(125, 211, 252, 0.45);
+    padding: 8px 24px;
+    border-radius: 999px;
+  }
+
+  .feedback-box:empty {
+    background: transparent;
+    border-color: transparent;
+    padding: 0;
+  }
+
+  .badge-fast {
+    background: var(--warning);
+    color: #000;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 1.1rem;
+    animation: pulse 0.5s infinite alternate;
+  }
+
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+  /* Bigger Flashcard Game B */
+  .flashcard {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 4px solid #38bdf8;
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 820px;
+    min-height: 390px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 18px 0;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4), 0 0 24px rgba(56, 189, 248, 0.35);
+  }
+
+  .flashcard-text {
+    font-size: 3.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 0 16px rgba(76, 201, 240, 0.7);
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .teacher-controls {
+    display: flex;
+    gap: 18px;
+    width: 100%;
+    max-width: 820px;
+  }
+
+  .teacher-controls .btn { flex: 1; padding: 22px; font-size: 1.4rem; border-radius: var(--radius-lg); }
+
+  /* ==========================================================================
+     SPLIT-SCREEN 2-PLAYER DUO CHALLENGE STYLES
+     ========================================================================== */
+  .duo-split-arena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1460px;
+    align-items: stretch;
+  }
+
+  .duo-player-zone {
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .duo-player-zone.zone-a {
+    border: 4px solid #3b82f6;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(59, 130, 246, 0.35);
+  }
+
+  .duo-player-zone.zone-b {
+    border: 4px solid #ef4444;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(239, 68, 68, 0.35);
+  }
+
+  .duo-zone-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 10px;
+  }
+
+  .zone-a .duo-zone-header {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(30, 58, 138, 0.65));
+    border: 2px solid #60a5fa;
+  }
+
+  .zone-b .duo-zone-header {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(127, 29, 29, 0.65));
+    border: 2px solid #f87171;
+  }
+
+  .duo-player-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .duo-stats-pills {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .duo-stat-badge {
+    background: rgba(15, 23, 42, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 12px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 64px;
+  }
+
+  .duo-stat-badge span.lbl {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .duo-stat-badge span.val {
+    font-size: 1.35rem;
+    color: #fde047;
+  }
+
+  .duo-flag-box {
+    width: 100%;
+    max-width: 390px;
+    height: 235px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 4px solid rgba(255, 255, 255, 0.35);
+    background: #090d16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  }
+
+  .duo-flag-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  .duo-flag-box .text-prompt-box {
+    font-size: 2rem;
+    padding: 18px;
+  }
+
+  .duo-feedback {
+    min-height: 44px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 6px 0;
+    text-align: center;
+  }
+
+  .duo-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .duo-option-btn {
+    font-family: 'Fredoka', cursive, sans-serif;
+    background: rgba(30, 41, 59, 0.95);
+    border: 3px solid rgba(148, 163, 184, 0.45);
+    padding: 18px 12px;
+    border-radius: var(--radius-md);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .zone-a .duo-option-btn:hover:not(:disabled) {
+    border-color: #60a5fa;
+    background: rgba(30, 58, 138, 0.95);
+  }
+
+  .zone-b .duo-option-btn:hover:not(:disabled) {
+    border-color: #f87171;
+    background: rgba(127, 29, 29, 0.95);
+  }
+
+  .duo-option-btn:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .duo-option-btn:disabled {
+    cursor: default;
+  }
+
+  .duo-option-btn.correct {
+    background: var(--success) !important;
+    color: #000000 !important;
+    border-color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(46, 196, 182, 0.9);
+  }
+
+  .duo-option-btn.wrong {
+    background: var(--danger) !important;
+    color: #ffffff !important;
+    border-color: #fecaca !important;
+    box-shadow: 0 0 20px rgba(230, 57, 70, 0.9);
+  }
+
+  .duo-finished-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(6px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    text-align: center;
+    z-index: 10;
+  }
+
+  .duo-finished-overlay.visible {
+    display: flex;
+  }
+
+  /* Scoreboard Screen */
+  .score-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 3px solid rgba(125, 211, 252, 0.5);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  }
+
+  .score-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .stat-box {
+    background: rgba(0,0,0,0.35);
+    padding: 14px;
+    border-radius: var(--radius-md);
+  }
+
+  /* Student Name Entry on Scoreboard */
+  .rank-entry-box {
+    background: rgba(15, 23, 42, 0.82);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .rank-entry-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .rank-entry-row input {
+    flex: 1;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* Leaderboard Table */
+  .leaderboard-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 3px solid rgba(125, 211, 252, 0.5);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    width: 100%;
+    max-width: 860px;
+    margin-bottom: 20px;
+  }
+
+  .leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+  }
+
+  .leaderboard-table th, .leaderboard-table td {
+    padding: 13px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--card-border);
+    font-size: 1.05rem;
+  }
+
+  .leaderboard-table th {
+    color: var(--secondary);
+    font-size: 0.95rem;
+    text-transform: uppercase;
+  }
+
+  .leaderboard-table tr:nth-child(1) td:first-child { color: #ffd700; font-weight: 700; }
+  .leaderboard-table tr:nth-child(2) td:first-child { color: #e2e8f0; font-weight: 700; }
+  .leaderboard-table tr:nth-child(3) td:first-child { color: #cd7f32; font-weight: 700; }
+
+  /* Form Elements & Settings */
+  .settings-container {
+    width: 100%;
+    max-width: 880px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+
+  .settings-group {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    width: 100%;
+  }
+
+  .settings-group h3 { margin-bottom: 15px; color: var(--secondary); }
+
+  .setting-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .setting-row:last-child { margin-bottom: 0; }
+
+  select, input[type="text"], input[type="url"] {
+    font-family: 'Fredoka', cursive, sans-serif;
+    background: #0f172a;
+    color: var(--text-main);
+    border: 2px solid var(--card-border);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  input[type="file"] {
+    font-family: 'Fredoka', cursive, sans-serif;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .bg-preview-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    background: rgba(15, 23, 42, 0.65);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+  }
+
+  .bg-preview-thumb {
+    width: 96px;
+    height: 54px;
+    border-radius: 8px;
+    border: 2px solid var(--secondary);
+    background-size: cover;
+    background-position: center;
+    flex-shrink: 0;
+  }
+
+  /* Teacher Item Editor List */
+  .add-item-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .item-bank-list {
+    max-height: 280px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding-right: 4px;
+  }
+
+  .bank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--card-border);
+    padding: 10px 14px;
+    border-radius: 12px;
+    gap: 12px;
+  }
+
+  .bank-row-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bank-thumb {
+    width: 54px;
+    height: 38px;
+    border-radius: 8px;
+    object-fit: cover;
+    background: #1e293b;
+    border: 1px solid var(--card-border);
+    flex-shrink: 0;
+  }
+
+  .bank-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Modal Dialog */
+  .modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+
+  .modal-box {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 3px solid var(--card-border);
+    padding: 30px;
+    border-radius: var(--radius-lg);
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 960px) {
+    .duo-split-arena { grid-template-columns: 1fr; }
+    .duo-flag-box { height: 190px; }
+  }
+
+  @media (max-width: 768px) {
+    .home-title { font-size: 2rem; padding: 14px 20px; }
+    .options-grid, .add-item-grid { grid-template-columns: 1fr; }
+    .flag-container { width: 300px; height: 200px; }
+    .flag-container.large { width: 320px; height: 213px; }
+    .flashcard { min-height: 300px; }
+    .flashcard-text { font-size: 2.3rem; }
+    .option-btn { font-size: 1.35rem; padding: 18px; min-height: 76px; }
+    .teacher-controls .btn { padding: 16px; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<audio id="custom-bgm-audio" loop></audio>
+
+<header>
+  <div class="nav-title">🌎 Vocabulary & Sentence Challenge</div>
+  <div class="top-controls">
+    <button class="btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    <button class="btn" id="btn-music-toggle" onclick="toggleMusic()">🎵 Music Off</button>
+    <button class="btn" id="btn-sound-toggle" onclick="toggleSound()">🔊 Sound On</button>
+    <button class="btn btn-danger" onclick="confirmRestart()" id="nav-restart-btn" style="display:none;">↻ Restart</button>
+    <button class="btn" onclick="goHome()" id="nav-home-btn" style="display:none;">🏠 Home</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME SCREEN -->
+  <div id="screen-home" class="screen active">
+    <h1 class="home-title">🌎 Vocabulary & Sentence<br>Challenge!</h1>
+    <p class="home-subtitle">"Practice reading, listening, and speaking in class!"</p>
+    
+    <div class="menu-grid">
+      <div class="menu-btn" onclick="startGameA()">
+        <span class="icon">🧠</span>
+        <span class="label">A — Word Recognition Challenge</span>
+      </div>
+      <div class="menu-btn" onclick="startGameB()">
+        <span class="icon">🗣️</span>
+        <span class="label">B — Speaking Challenge</span>
+      </div>
+      <div class="menu-btn" onclick="showTeamSetup()">
+        <span class="icon">⚔️</span>
+        <span class="label">C — Duo Challenge</span>
+      </div>
+      <div class="menu-btn" onclick="openLeaderboard()">
+        <span class="icon">🏆</span>
+        <span class="label">Leaderboard & Ranking</span>
+      </div>
+      <div class="menu-btn" onclick="openSettings()">
+        <span class="icon">⚙️</span>
+        <span class="label">Teacher Settings</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS SCREEN -->
+  <div id="screen-settings" class="screen">
+    <h2 class="prompt-pill" style="font-size:1.6rem; padding:12px 30px;">⚙️ Teacher Settings & Content Manager</h2>
+    <br>
+    <div class="settings-container">
+      <!-- Timers & Mode Options -->
+      <div class="settings-group">
+        <h3>⏱️ Game Timers & Speaking Options</h3>
+        <div class="setting-row">
+          <label>Word Recognition Challenge Timer:</label>
+          <select id="setting-game-a-timer">
+            <option value="10">10 seconds</option>
+            <option value="15" selected>15 seconds</option>
+            <option value="20">20 seconds</option>
+            <option value="25">25 seconds</option>
+            <option value="40">40 seconds</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Speaking Challenge Time Limit:</label>
+          <select id="setting-game-b-timer">
+            <option value="60" selected>60 seconds</option>
+            <option value="80">80 seconds</option>
+            <option value="120">120 seconds</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Speaking Challenge Display Mode:</label>
+          <select id="setting-game-b-mode">
+            <option value="both" selected>Both (Pictures & Words/Sentences)</option>
+            <option value="picture">Picture Only</option>
+            <option value="word">Word / Sentence Only</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Duo Challenge Question Timer (Per Question):</label>
+          <select id="setting-team-timer">
+            <option value="10">10 seconds</option>
+            <option value="15" selected>15 seconds</option>
+            <option value="20">20 seconds</option>
+            <option value="25">25 seconds</option>
+            <option value="40">40 seconds</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Background Music & Gameplay Wallpaper -->
+      <div class="settings-group">
+        <h3>🎨 Background Wallpaper & Music Customization</h3>
+        <div class="setting-row">
+          <label>Background Wallpaper URL:</label>
+          <input type="url" id="setting-gameplay-bg-url" placeholder="Paste image URL..." oninput="handleGameplayBgUrlInput()" style="flex:1; min-width:220px;">
+        </div>
+        <div class="setting-row">
+          <label>Or Upload Wallpaper File from Device:</label>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input type="file" id="setting-gameplay-bg-file" accept="image/*" onchange="handleGameplayBgUpload(event)">
+            <button class="btn btn-sm" onclick="resetGameplayBg()">Reset Kid-Friendly Default</button>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>Apply Wallpaper To:</label>
+          <select id="setting-bg-scope" onchange="applyBackgroundScope()">
+            <option value="all" selected>Both Home & Gameplay Screens</option>
+            <option value="gameplay">Gameplay Screen Only</option>
+          </select>
+        </div>
+        <div class="bg-preview-box">
+          <div class="bg-preview-thumb" id="bg-preview-thumb"></div>
+          <div style="font-size:0.9rem; color:var(--text-muted);" id="bg-preview-label">Active Wallpaper: Default Kid-Friendly Sunny Meadow</div>
+        </div>
+
+        <hr style="border-color: var(--card-border); margin: 14px 0;">
+        <div class="setting-row">
+          <label>Background Music Source:</label>
+          <select id="setting-bgm-type" onchange="handleBgmSourceChange()">
+            <option value="synth" selected>Built-in Classroom Melody</option>
+            <option value="custom">Uploaded Audio File</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label>Upload Custom Music (.mp3 / .wav):</label>
+          <input type="file" id="setting-bgm-file" accept="audio/*" onchange="handleBgmFileUpload(event)">
+        </div>
+      </div>
+
+      <!-- Vocabulary / Sentence Bank Editor -->
+      <div class="settings-group">
+        <h3>📚 Vocabulary & Sentence Bank (<span id="bank-count-label">9</span> items)</h3>
+        <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:14px;">
+          Add words or sentences with an image URL or a file from your device. Need at least 4 items to play.
+        </p>
+
+        <div class="add-item-grid">
+          <input type="text" id="new-item-word" placeholder="Target Word or Sentence (e.g., Apple / I like apples.)">
+          <input type="text" id="new-item-hint" placeholder="Optional Sub-label / Hint (e.g., Noun / Fruit)">
+          <input type="url" id="new-item-img-url" placeholder="Image URL (optional if uploading file)">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="file" id="new-item-img-file" accept="image/*" onchange="handleNewItemFile(event)">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="btn btn-primary" onclick="addCustomItem()">+ Add to List</button>
+          <button class="btn" onclick="exportItemsJSON()">⬇ Export JSON</button>
+          <button class="btn" onclick="document.getElementById('import-json-input').click()">⬆ Import JSON</button>
+          <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" onchange="importItemsJSON(event)">
+          <button class="btn btn-danger" onclick="resetDefaultItems()">Reset Default Set</button>
+        </div>
+
+        <div class="item-bank-list" id="item-bank-list"></div>
+      </div>
+    </div>
+
+    <div style="display:flex; gap:15px; margin-bottom:20px;">
+      <button class="btn btn-success btn-lg" onclick="saveSettings()">[ Apply & Save Settings ]</button>
+      <button class="btn btn-lg" onclick="goHome()">[ Back ]</button>
+    </div>
+  </div>
+
+  <!-- GAME A: WORD RECOGNITION CHALLENGE -->
+  <div id="screen-game-a" class="screen">
+    <div class="info-bar">
+      <div class="info-item">
+        <span class="info-label">Question</span>
+        <span class="info-value" id="game-a-q-count">1 / 10</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Time Remaining</span>
+        <span class="info-value" id="game-a-timer">15</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Score</span>
+        <span class="info-value" id="game-a-score">0</span>
+      </div>
+    </div>
+
+    <p class="prompt-pill">Look at the picture. Choose the matching word or sentence!</p>
+
+    <div class="flag-container" id="game-a-flag-box"></div>
+
+    <div class="feedback-box" id="game-a-feedback"></div>
+
+    <div class="options-grid" id="game-a-options"></div>
+
+    <div style="margin-top: 22px;">
+      <button class="btn btn-primary btn-lg" id="game-a-next-btn" onclick="nextQuestionGameA()" disabled>[ Next ➜ ]</button>
+    </div>
+  </div>
+
+  <!-- GAME A SCOREBOARD -->
+  <div id="screen-game-a-final" class="screen">
+    <h1 class="prompt-pill" style="font-size:2.1rem; padding:12px 28px; margin-bottom:14px;">🎉 Word Recognition Complete! 🎉</h1>
+    <div class="score-card">
+      <div class="score-stats">
+        <div class="stat-box">
+          <div class="info-label">Correct Answers</div>
+          <div class="info-value" id="game-a-final-correct">0 / 10</div>
+        </div>
+        <div class="stat-box">
+          <div class="info-label">Total Points</div>
+          <div class="info-value" id="game-a-final-points">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="info-label">Fast Answers (≤3s)</div>
+          <div class="info-value" id="game-a-final-fast">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="info-label">Time Used</div>
+          <div class="info-value" id="game-a-final-time">0s</div>
+        </div>
+      </div>
+      <h3 style="color:var(--secondary); font-size: 1.45rem;" id="game-a-msg">Great job, Star Learner! 🌟</h3>
+
+      <div class="rank-entry-box" id="game-a-rank-box">
+        <span style="font-weight:700; color:var(--warning);">🏆 Record Your Score on the Leaderboard!</span>
+        <div class="rank-entry-row">
+          <input type="text" id="game-a-student-name" placeholder="Type your name..." maxlength="20">
+          <button class="btn btn-warning" onclick="submitScoreToLeaderboard('A')">Save Rank</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+      <button class="btn btn-success btn-lg" onclick="startGameA()">[ Play Again ]</button>
+      <button class="btn btn-primary btn-lg" onclick="openLeaderboard()">[ Leaderboard ]</button>
+      <button class="btn btn-lg" onclick="goHome()">[ Home ]</button>
+    </div>
+  </div>
+
+  <!-- GAME B: SPEAKING CHALLENGE -->
+  <div id="screen-game-b" class="screen">
+    <div class="info-bar">
+      <div class="info-item">
+        <span class="info-label">Time Limit</span>
+        <span class="info-value" id="game-b-timer">60s</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Correct</span>
+        <span class="info-value" id="game-b-correct-count">0</span>
+      </div>
+    </div>
+
+    <p class="prompt-pill" id="game-b-instruction">Look at the picture or word. Say it out loud!</p>
+
+    <div class="flashcard" id="game-b-card"></div>
+
+    <div class="feedback-box" id="game-b-feedback"></div>
+
+    <div class="teacher-controls">
+      <button class="btn btn-success" id="game-b-btn-correct" onclick="handleGameBAnswer(true)">✓ Correct</button>
+      <button class="btn btn-danger" id="game-b-btn-wrong" onclick="handleGameBAnswer(false)">✗ Wrong</button>
+      <button class="btn btn-primary" id="game-b-btn-next" onclick="nextItemGameB()" disabled>[ Next ➜ ]</button>
+    </div>
+  </div>
+
+  <!-- GAME B SCOREBOARD -->
+  <div id="screen-game-b-final" class="screen">
+    <h1 class="prompt-pill" style="font-size:2.1rem; padding:12px 28px; margin-bottom:14px;">🎉 Speaking Challenge Complete! 🎉</h1>
+    <div class="score-card">
+      <div class="score-stats">
+        <div class="stat-box">
+          <div class="info-label">Time Limit</div>
+          <div class="info-value" id="game-b-final-time">60s</div>
+        </div>
+        <div class="stat-box">
+          <div class="info-label">Correct Answers</div>
+          <div class="info-value" id="game-b-final-correct">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="info-label">Questions Attempted</div>
+          <div class="info-value" id="game-b-final-attempted">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="info-label">Accuracy</div>
+          <div class="info-value" id="game-b-final-accuracy">0%</div>
+        </div>
+      </div>
+      <h3 style="color:var(--secondary); font-size: 1.45rem;">🗣️ Awesome Speaking Practice!</h3>
+
+      <div class="rank-entry-box" id="game-b-rank-box">
+        <span style="font-weight:700; color:var(--warning);">🏆 Record Your Score on the Leaderboard!</span>
+        <div class="rank-entry-row">
+          <input type="text" id="game-b-student-name" placeholder="Type your name..." maxlength="20">
+          <button class="btn btn-warning" onclick="submitScoreToLeaderboard('B')">Save Rank</button>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+      <button class="btn btn-success btn-lg" onclick="startGameB()">[ Play Again ]</button>
+      <button class="btn btn-primary btn-lg" onclick="openLeaderboard()">[ Leaderboard ]</button>
+      <button class="btn btn-lg" onclick="goHome()">[ Home ]</button>
+    </div>
+  </div>
+
+  <!-- DUO CHALLENGE SETUP -->
+  <div id="screen-team-setup" class="screen">
+    <h2 class="prompt-pill" style="font-size:1.6rem; padding:12px 30px;">⚔️ 2-Player Split-Screen Duo Challenge Setup</h2>
+    <br>
+    <div class="settings-group" style="max-width:620px;">
+      <div class="setting-row">
+        <label>🔵 Left Player Name (Player 1):</label>
+        <input type="text" id="team-a-name-input" value="Player 1" maxlength="14">
+      </div>
+      <div class="setting-row">
+        <label>🔴 Right Player Name (Player 2):</label>
+        <input type="text" id="team-b-name-input" value="Player 2" maxlength="14">
+      </div>
+      <div class="setting-row">
+        <label>Timer Per Question:</label>
+        <select id="team-setup-timer">
+          <option value="10">10 seconds</option>
+          <option value="15" selected>15 seconds</option>
+          <option value="20">20 seconds</option>
+          <option value="25">25 seconds</option>
+          <option value="40">40 seconds</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label>Questions Per Player:</label>
+        <select id="team-setup-questions">
+          <option value="5">5 questions each</option>
+          <option value="8">8 questions each</option>
+          <option value="10" selected>10 questions each</option>
+          <option value="15">15 questions each</option>
+        </select>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin-top:10px;">
+        Both students play at the same time on their own half of the screen with different randomized questions!
+      </p>
+    </div>
+    <div style="display:flex; gap:15px;">
+      <button class="btn btn-success btn-lg" onclick="startTeamGame()">[ Start Split-Screen Race! ]</button>
+      <button class="btn btn-lg" onclick="goHome()">[ Back ]</button>
+    </div>
+  </div>
+
+  <!-- DUO CHALLENGE SPLIT-SCREEN ARENA -->
+  <div id="screen-team-game" class="screen">
+    <div class="duo-split-arena">
+      <!-- LEFT PLAYER (A) -->
+      <div class="duo-player-zone zone-a" id="duo-zone-a">
+        <div class="duo-zone-header">
+          <div class="duo-player-title">🔵 <span id="display-team-a-name">Player 1</span></div>
+          <div class="duo-stats-pills">
+            <div class="duo-stat-badge">
+              <span class="lbl">Q</span>
+              <span class="val" id="duo-q-a">1/10</span>
+            </div>
+            <div class="duo-stat-badge">
+              <span class="lbl">Time</span>
+              <span class="val" id="duo-timer-a">15</span>
+            </div>
+            <div class="duo-stat-badge">
+              <span class="lbl">Score</span>
+              <span class="val" id="display-team-a-score">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="duo-flag-box" id="duo-flag-a"></div>
+        <div class="duo-feedback" id="duo-feedback-a"></div>
+        <div class="duo-options-grid" id="duo-options-a"></div>
+
+        <div class="duo-finished-overlay" id="duo-done-a">
+          <div style="font-size:3rem;">🏁</div>
+          <h2 style="font-size:1.8rem; color:#60a5fa;" id="duo-done-title-a">Player 1 Finished!</h2>
+          <p style="font-size:1.3rem;" id="duo-done-score-a">Score: 0</p>
+          <p style="color:var(--text-muted);">Waiting for opponent to finish...</p>
+        </div>
+      </div>
+
+      <!-- RIGHT PLAYER (B) -->
+      <div class="duo-player-zone zone-b" id="duo-zone-b">
+        <div class="duo-zone-header">
+          <div class="duo-player-title">🔴 <span id="display-team-b-name">Player 2</span></div>
+          <div class="duo-stats-pills">
+            <div class="duo-stat-badge">
+              <span class="lbl">Q</span>
+              <span class="val" id="duo-q-b">1/10</span>
+            </div>
+            <div class="duo-stat-badge">
+              <span class="lbl">Time</span>
+              <span class="val" id="duo-timer-b">15</span>
+            </div>
+            <div class="duo-stat-badge">
+              <span class="lbl">Score</span>
+              <span class="val" id="display-team-b-score">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="duo-flag-box" id="duo-flag-b"></div>
+        <div class="duo-feedback" id="duo-feedback-b"></div>
+        <div class="duo-options-grid" id="duo-options-b"></div>
+
+        <div class="duo-finished-overlay" id="duo-done-b">
+          <div style="font-size:3rem;">🏁</div>
+          <h2 style="font-size:1.8rem; color:#f87171;" id="duo-done-title-b">Player 2 Finished!</h2>
+          <p style="font-size:1.3rem;" id="duo-done-score-b">Score: 0</p>
+          <p style="color:var(--text-muted);">Waiting for opponent to finish...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DUO CHALLENGE FINAL SCOREBOARD -->
+  <div id="screen-team-final" class="screen">
+    <h1 class="prompt-pill" style="font-size:2.1rem; padding:12px 28px; margin-bottom:14px;">🎉 Duo Challenge Complete! 🎉</h1>
+    <div class="score-card">
+      <h2 style="color:var(--text-muted); margin-bottom:15px;">🏆 Final Score</h2>
+      <div style="display:flex; justify-content:space-around; align-items:center; margin-bottom:20px;">
+        <div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--team-a);" id="final-team-a-name">Player 1</div>
+          <div style="font-size:3.2rem; font-weight:700;" id="final-team-a-score">0</div>
+        </div>
+        <div style="font-size:2rem; font-weight:700; color:var(--text-muted);">VS</div>
+        <div>
+          <div style="font-size:1.5rem; font-weight:700; color:var(--team-b);" id="final-team-b-name">Player 2</div>
+          <div style="font-size:3.2rem; font-weight:700;" id="final-team-b-score">0</div>
+        </div>
+      </div>
+
+      <h1 id="team-winner-announcement" style="font-size:2.3rem; color:var(--warning); margin-bottom:20px;">Player 1 Wins!</h1>
+
+      <div class="score-stats">
+        <div class="stat-box">
+          <div class="info-label">Correct Answers</div>
+          <div class="info-value" style="font-size:1.15rem;" id="final-team-correct-stats">A: 0 | B: 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="info-label">Fast Answers (≤3s)</div>
+          <div class="info-value" style="font-size:1.15rem;" id="final-team-fast-stats">A: 0 | B: 0</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; gap:15px;">
+      <button class="btn btn-success btn-lg" onclick="showTeamSetup()">[ Play Again ]</button>
+      <button class="btn btn-lg" onclick="goHome()">[ Home ]</button>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD SCREEN -->
+  <div id="screen-leaderboard" class="screen">
+    <h1 class="prompt-pill" style="font-size:2.1rem; padding:12px 28px; margin-bottom:16px;">🏆 Class Leaderboard & Ranking</h1>
+    <div class="leaderboard-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" id="tab-lb-a" onclick="renderLeaderboard('A')">Word Recognition</button>
+          <button class="btn" id="tab-lb-b" onclick="renderLeaderboard('B')">Speaking Challenge</button>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="clearLeaderboard()">Clear Rankings</button>
+      </div>
+
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Student Name</th>
+            <th>Score / Correct</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-tbody"></tbody>
+      </table>
+    </div>
+    <button class="btn btn-lg" onclick="goHome()">[ Back to Home ]</button>
+  </div>
+</main>
+
+<!-- CONFIRMATION MODAL -->
+<div class="modal-overlay" id="restart-modal">
+  <div class="modal-box">
+    <h2 style="margin-bottom:15px;">Restart the game?</h2>
+    <p style="color:var(--text-muted); margin-bottom:25px;">Current game progress will be lost.</p>
+    <div style="display:flex; justify-content:center; gap:15px;">
+      <button class="btn btn-danger" onclick="executeRestart()">[ Yes ]</button>
+      <button class="btn" onclick="closeRestartModal()">[ No ]</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   1. DEFAULT KID-FRIENDLY BACKGROUND & VOCABULARY / SENTENCE DATA
+   ========================================================================== */
+const DEFAULT_KID_BG = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='65%25' stop-color='%23bae6fd'/%3E%3Cstop offset='100%25' stop-color='%23e0f2fe'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1600' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='1380' cy='150' r='85' fill='%23fde047'/%3E%3Ccircle cx='1380' cy='150' r='115' fill='%23fef08a' opacity='0.4'/%3E%3Cg fill='%23ffffff' opacity='0.9'%3E%3Ccircle cx='260' cy='180' r='55'/%3E%3Ccircle cx='320' cy='165' r='70'/%3E%3Ccircle cx='390' cy='185' r='50'/%3E%3Ccircle cx='880' cy='130' r='45'/%3E%3Ccircle cx='935' cy='115' r='60'/%3E%3Ccircle cx='995' cy='135' r='45'/%3E%3C/g%3E%3Cpath d='M0,640 Q400,510 820,630 T1600,590 L1600,900 L0,900 Z' fill='%234ade80'/%3E%3Cpath d='M0,710 Q520,610 1050,720 T1600,680 L1600,900 L0,900 Z' fill='%2322c55e'/%3E%3Cpath d='M0,790 Q700,730 1600,800 L1600,900 L0,900 Z' fill='%2316a34a'/%3E%3C/svg%3E`;
+
+const DEFAULT_ITEMS = [
+  {
+    id: "taiwan",
+    name: "Taiwan",
+    official: "Taiwan",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWGcsokEJ2uC8Tl-WKJXftSPWyISxeN9mCXbj7p89UqA&s=10"
+  },
+  {
+    id: "spain",
+    name: "Spain",
+    official: "Kingdom of Spain",
+    img: "https://cdn.britannica.com/36/4336-050-056AC114/Flag-Spain.jpg?w=1000"
+  },
+  {
+    id: "japan",
+    name: "Japan",
+    official: "Japan",
+    img: "https://t3.ftcdn.net/jpg/16/37/50/98/360_F_1637509829_d96pLVbbTkhS6FeP4oh9gJU14swqLLuB.jpg"
+  },
+  {
+    id: "india",
+    name: "India",
+    official: "Republic of India",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvUKXHISRhPz0t_kl9GkOJsZ3j6kKgR4Ub8uQa0t7kofQji_4loe0BBLxE&s=10"
+  },
+  {
+    id: "singapore",
+    name: "Singapore",
+    official: "Republic of Singapore",
+    img: "https://upload.wikimedia.org/wikipedia/commons/4/48/Flag_of_Singapore.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original"
+  },
+  {
+    id: "australia",
+    name: "Australia",
+    official: "Commonwealth of Australia",
+    img: "https://media.istockphoto.com/id/1092635968/vector/australia-flag.jpg?s=612x612&w=0&k=20&c=YEp_hCl7Ub0nteWFKh6HrZwSFzUh3xmEYWuJe-RRt5Y="
+  },
+  {
+    id: "usa",
+    name: "the USA",
+    official: "United States of America",
+    img: "https://g128store.com/cdn/shop/products/51359402093_bc6bdee63b_3k_34bd4a9b-056c-44e8-9efa-e67b537eff28_896x700.jpg?v=1673975406"
+  },
+  {
+    id: "uk",
+    name: "the UK",
+    official: "United Kingdom",
+    img: "https://cdn11.bigcommerce.com/s-js3pyr/images/stencil/608x608/products/7276/11999/United-Kingdom-Flag__71713.1784041000.jpg?c=2"
+  },
+  {
+    id: "india2",
+    name: "India",
+    official: "Republic of India",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo4AeZmHHlkVG8FoAi0ps0KC7Tc-wKZ8Ukiob4hjHo_w&s=10"
+  }
+];
+
+let GAME_ITEMS = [];
+let pendingNewItemImageData = "";
+
+/* ==========================================================================
+   2. GLOBAL GAME CONFIG & STATE
+   ========================================================================== */
+let config = {
+  soundOn: true,
+  musicOn: false,
+  bgmType: 'synth', // 'synth' or 'custom'
+  gameATimer: 15,
+  gameBTimer: 60,
+  gameBMode: 'both', // 'both', 'picture', 'word'
+  teamTimer: 15,
+  teamQuestionsCount: 10,
+  bgScope: 'all', // 'all' or 'gameplay'
+  customBg: "" // empty means default kid-friendly background
+};
+
+let gameState = {
+  activeScreen: "screen-home",
+  activeGame: null,
+  timerId: null,
+  timeRemaining: 0,
+  startTime: 0,
+  
+  gameA: {
+    qIndex: 0,
+    score: 0,
+    correctCount: 0,
+    fastCount: 0,
+    totalTimeUsed: 0,
+    currentItem: null,
+    history: []
+  },
+  
+  gameB: {
+    correctCount: 0,
+    attemptedCount: 0,
+    currentItem: null,
+    currentType: null
+  },
+  
+  // Simultaneous Split-Screen Duo State
+  duo: {
+    totalQuestions: 10,
+    A: {
+      name: "Player 1",
+      score: 0,
+      correct: 0,
+      fast: 0,
+      qIndex: 0,
+      queue: [],
+      currentItem: null,
+      locked: false,
+      finished: false,
+      timerId: null,
+      nextTimeoutId: null,
+      timeLeft: 15,
+      qStartTime: 0
+    },
+    B: {
+      name: "Player 2",
+      score: 0,
+      correct: 0,
+      fast: 0,
+      qIndex: 0,
+      queue: [],
+      currentItem: null,
+      locked: false,
+      finished: false,
+      timerId: null,
+      nextTimeoutId: null,
+      timeLeft: 15,
+      qStartTime: 0
+    }
+  }
+};
+
+function loadPersistedData() {
+  try {
+    const savedItems = localStorage.getItem('vocab_challenge_items_v1');
+    if (savedItems) {
+      const parsed = JSON.parse(savedItems);
+      if (Array.isArray(parsed) && parsed.length >= 4) {
+        GAME_ITEMS = parsed;
+      } else {
+        GAME_ITEMS = [...DEFAULT_ITEMS];
+      }
+    } else {
+      GAME_ITEMS = [...DEFAULT_ITEMS];
+    }
+
+    const savedConfig = localStorage.getItem('vocab_challenge_config_v2');
+    if (savedConfig) {
+      config = { ...config, ...JSON.parse(savedConfig) };
+    }
+  } catch (e) {
+    GAME_ITEMS = [...DEFAULT_ITEMS];
+  }
+
+  applyWallpaperCSS();
+  syncSettingsUI();
+}
+
+function saveItemsToStorage() {
+  try {
+    localStorage.setItem('vocab_challenge_items_v1', JSON.stringify(GAME_ITEMS));
+  } catch (e) {
+    alert("Storage limit reached for local images. Consider using Image URLs or exporting a JSON file.");
+  }
+}
+
+function saveConfigToStorage() {
+  try {
+    localStorage.setItem('vocab_challenge_config_v2', JSON.stringify(config));
+  } catch (e) {
+    console.warn("Background image too large for localStorage; active for this session.");
+  }
+}
+
+function formatCssUrl(val) {
+  if (!val) return `url("${DEFAULT_KID_BG}")`;
+  if (val.startsWith('data:')) return `url("${val}")`;
+  return `url("${val.replace(/"/g, '\\"')}")`;
+}
+
+function applyWallpaperCSS() {
+  const activeBgCss = formatCssUrl(config.customBg);
+  const defaultBgCss = `url("${DEFAULT_KID_BG}")`;
+
+  document.documentElement.style.setProperty('--gameplay-bg', activeBgCss);
+  if (config.bgScope === 'all') {
+    document.documentElement.style.setProperty('--home-bg', activeBgCss);
+  } else {
+    document.documentElement.style.setProperty('--home-bg', defaultBgCss);
+  }
+
+  const thumb = document.getElementById('bg-preview-thumb');
+  const label = document.getElementById('bg-preview-label');
+  if (thumb && label) {
+    thumb.style.backgroundImage = activeBgCss;
+    label.textContent = config.customBg
+      ? "Active Wallpaper: Custom Teacher Wallpaper"
+      : "Active Wallpaper: Default Kid-Friendly Sunny Meadow";
+  }
+}
+
+function syncSettingsUI() {
+  document.getElementById('setting-game-a-timer').value = config.gameATimer;
+  document.getElementById('setting-game-b-timer').value = config.gameBTimer;
+  document.getElementById('setting-game-b-mode').value = config.gameBMode;
+  document.getElementById('setting-team-timer').value = config.teamTimer;
+  document.getElementById('setting-bgm-type').value = config.bgmType;
+  document.getElementById('setting-bg-scope').value = config.bgScope || 'all';
+  if (config.customBg && !config.customBg.startsWith('data:')) {
+    document.getElementById('setting-gameplay-bg-url').value = config.customBg;
+  } else {
+    document.getElementById('setting-gameplay-bg-url').value = '';
+  }
+  applyWallpaperCSS();
+}
+
+/* ==========================================================================
+   3. FULLSCREEN TOGGLE
+   ========================================================================== */
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch((err) => {
+      console.log(`Error attempting to enable fullscreen: ${err.message}`);
+    });
+  } else {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+}
+
+/* ==========================================================================
+   4. AUDIO, BACKGROUND MUSIC & VOICE SYNTHESIS
+   ========================================================================== */
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+let preferredVoice = null;
+let bgmIntervalId = null;
+let bgmStep = 0;
+
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const voices = window.speechSynthesis.getVoices();
+  preferredVoice = voices.find(v => v.lang === 'en-US' || v.lang === 'en-GB') || voices.find(v => v.lang.startsWith('en')) || null;
+}
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+}
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new AudioContext();
+  }
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+function playSound(type) {
+  if (!config.soundOn) return;
+  initAudio();
+
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+
+  if (type === 'correct') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(523.25, now);
+    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.15);
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+    osc.start(now);
+    osc.stop(now + 0.3);
+  } else if (type === 'fast') {
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(523.25, now);
+    osc.frequency.setValueAtTime(659.25, now + 0.1);
+    osc.frequency.setValueAtTime(783.99, now + 0.2);
+    gain.gain.setValueAtTime(0.4, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+    osc.start(now);
+    osc.stop(now + 0.4);
+  } else if (type === 'wrong') {
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.linearRampToValueAtTime(130.81, now + 0.25);
+    gain.gain.setValueAtTime(0.3, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+    osc.start(now);
+    osc.stop(now + 0.3);
+  } else if (type === 'click') {
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(800, now);
+    gain.gain.setValueAtTime(0.1, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+    osc.start(now);
+    osc.stop(now + 0.05);
+  }
+}
+
+// Cheerful Classroom Background Music Loop (Web Audio API)
+const BGM_NOTES = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 329.63, 392.00, 523.25, 392.00, 293.66, 392.00, 261.63, 0];
+
+function startBackgroundMusic() {
+  stopBackgroundMusic();
+  if (!config.musicOn) return;
+
+  const customAudio = document.getElementById('custom-bgm-audio');
+  if (config.bgmType === 'custom' && customAudio.src) {
+    customAudio.volume = 0.35;
+    customAudio.play().catch(() => {});
+    return;
+  }
+
+  initAudio();
+  bgmStep = 0;
+  bgmIntervalId = setInterval(() => {
+    if (!config.musicOn) return;
+    const freq = BGM_NOTES[bgmStep % BGM_NOTES.length];
+    bgmStep++;
+    if (freq > 0) {
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.33);
+    }
+  }, 360);
+}
+
+function stopBackgroundMusic() {
+  if (bgmIntervalId) {
+    clearInterval(bgmIntervalId);
+    bgmIntervalId = null;
+  }
+  const customAudio = document.getElementById('custom-bgm-audio');
+  customAudio.pause();
+}
+
+function toggleMusic() {
+  config.musicOn = !config.musicOn;
+  const btn = document.getElementById('btn-music-toggle');
+  btn.textContent = config.musicOn ? "🎵 Music On" : "🔇 Music Off";
+  if (config.musicOn) {
+    startBackgroundMusic();
+  } else {
+    stopBackgroundMusic();
+  }
+}
+
+function handleBgmSourceChange() {
+  config.bgmType = document.getElementById('setting-bgm-type').value;
+  if (config.musicOn) {
+    startBackgroundMusic();
+  }
+}
+
+function handleBgmFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const objectUrl = URL.createObjectURL(file);
+  const customAudio = document.getElementById('custom-bgm-audio');
+  customAudio.src = objectUrl;
+  config.bgmType = 'custom';
+  document.getElementById('setting-bgm-type').value = 'custom';
+  if (!config.musicOn) {
+    toggleMusic();
+  } else {
+    startBackgroundMusic();
+  }
+}
+
+function speakVoice(text) {
+  if (!config.soundOn || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  if (preferredVoice) {
+    utterance.voice = preferredVoice;
+  }
+  utterance.lang = 'en-US';
+  utterance.rate = 1.0;
+  utterance.pitch = 1.0;
+  window.speechSynthesis.speak(utterance);
+}
+
+function toggleSound() {
+  config.soundOn = !config.soundOn;
+  const btn = document.getElementById('btn-sound-toggle');
+  btn.textContent = config.soundOn ? "🔊 Sound On" : "🔇 Sound Off";
+}
+
+/* ==========================================================================
+   5. NAVIGATION, SETTINGS & TEACHER CONTENT MANAGER
+   ========================================================================== */
+function showScreen(screenId) {
+  stopTimer();
+  stopAllDuoTimers();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(screenId).classList.add('active');
+  gameState.activeScreen = screenId;
+
+  const isHome = screenId === 'screen-home';
+  const isSettings = screenId === 'screen-settings';
+  const isLeaderboard = screenId === 'screen-leaderboard';
+  const isGameplay = ['screen-game-a', 'screen-game-b', 'screen-team-game'].includes(screenId);
+
+  document.body.classList.toggle('gameplay-active', isGameplay);
+  
+  document.getElementById('nav-home-btn').style.display = (isHome || isSettings || isLeaderboard) ? 'none' : 'inline-flex';
+  document.getElementById('nav-restart-btn').style.display = (isHome || isSettings || isLeaderboard) ? 'none' : 'inline-flex';
+}
+
+function goHome() {
+  playSound('click');
+  showScreen('screen-home');
+}
+
+function openSettings() {
+  playSound('click');
+  renderItemBankList();
+  applyWallpaperCSS();
+  showScreen('screen-settings');
+}
+
+function confirmRestart() {
+  playSound('click');
+  document.getElementById('restart-modal').style.display = 'flex';
+}
+
+function closeRestartModal() {
+  playSound('click');
+  document.getElementById('restart-modal').style.display = 'none';
+}
+
+function executeRestart() {
+  closeRestartModal();
+  if (gameState.activeScreen.includes('game-a')) startGameA();
+  else if (gameState.activeScreen.includes('game-b')) startGameB();
+  else if (gameState.activeScreen.includes('team')) showTeamSetup();
+}
+
+function handleGameplayBgUrlInput() {
+  const urlVal = document.getElementById('setting-gameplay-bg-url').value.trim();
+  config.customBg = urlVal;
+  applyWallpaperCSS();
+}
+
+function handleGameplayBgUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    config.customBg = e.target.result;
+    document.getElementById('setting-gameplay-bg-url').value = '';
+    applyWallpaperCSS();
+    saveConfigToStorage();
+  };
+  reader.readAsDataURL(file);
+}
+
+function applyBackgroundScope() {
+  config.bgScope = document.getElementById('setting-bg-scope').value;
+  applyWallpaperCSS();
+  saveConfigToStorage();
+}
+
+function resetGameplayBg() {
+  config.customBg = "";
+  document.getElementById('setting-gameplay-bg-url').value = "";
+  document.getElementById('setting-gameplay-bg-file').value = "";
+  applyWallpaperCSS();
+  saveConfigToStorage();
+  playSound('click');
+}
+
+function saveSettings() {
+  playSound('click');
+  config.gameATimer = parseInt(document.getElementById('setting-game-a-timer').value);
+  config.gameBTimer = parseInt(document.getElementById('setting-game-b-timer').value);
+  config.gameBMode = document.getElementById('setting-game-b-mode').value;
+  config.teamTimer = parseInt(document.getElementById('setting-team-timer').value);
+  config.bgmType = document.getElementById('setting-bgm-type').value;
+  config.bgScope = document.getElementById('setting-bg-scope').value;
+
+  const bgUrlInput = document.getElementById('setting-gameplay-bg-url').value.trim();
+  if (bgUrlInput) {
+    config.customBg = bgUrlInput;
+  }
+
+  applyWallpaperCSS();
+  saveConfigToStorage();
+  saveItemsToStorage();
+  goHome();
+}
+
+/* Teacher Vocabulary & Sentence Bank Management */
+function handleNewItemFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    pendingNewItemImageData = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function addCustomItem() {
+  const word = document.getElementById('new-item-word').value.trim();
+  const hint = document.getElementById('new-item-hint').value.trim();
+  const imgUrl = document.getElementById('new-item-img-url').value.trim();
+  const finalImg = pendingNewItemImageData || imgUrl;
+
+  if (!word) {
+    alert("Please enter a word or sentence first.");
+    return;
+  }
+
+  GAME_ITEMS.push({
+    id: 'item_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    name: word,
+    official: hint || word,
+    img: finalImg
+  });
+
+  document.getElementById('new-item-word').value = '';
+  document.getElementById('new-item-hint').value = '';
+  document.getElementById('new-item-img-url').value = '';
+  document.getElementById('new-item-img-file').value = '';
+  pendingNewItemImageData = '';
+
+  saveItemsToStorage();
+  renderItemBankList();
+  playSound('correct');
+}
+
+function deleteCustomItem(index) {
+  if (GAME_ITEMS.length <= 4) {
+    alert("You need at least 4 items in the bank for multiple-choice questions.");
+    return;
+  }
+  GAME_ITEMS.splice(index, 1);
+  saveItemsToStorage();
+  renderItemBankList();
+  playSound('click');
+}
+
+function resetDefaultItems() {
+  GAME_ITEMS = [...DEFAULT_ITEMS];
+  saveItemsToStorage();
+  renderItemBankList();
+  playSound('click');
+}
+
+function renderItemBankList() {
+  const listEl = document.getElementById('item-bank-list');
+  document.getElementById('bank-count-label').textContent = GAME_ITEMS.length;
+  listEl.innerHTML = '';
+
+  GAME_ITEMS.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.className = 'bank-row';
+    const thumbHtml = item.img 
+      ? `<img class="bank-thumb" src="${item.img}" alt="">`
+      : `<div class="bank-thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.1rem;">📝</div>`;
+
+    row.innerHTML = `
+      <div class="bank-row-info">
+        ${thumbHtml}
+        <div class="bank-text">
+          <div style="font-weight:700;">${escapeHtml(item.name)}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">${item.official !== item.name ? escapeHtml(item.official) : (item.img ? 'Image attached' : 'Text only')}</div>
+        </div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="deleteCustomItem(${idx})">Delete</button>
+    `;
+    listEl.appendChild(row);
+  });
+}
+
+function exportItemsJSON() {
+  const dataStr = JSON.stringify(GAME_ITEMS, null, 2);
+  const blob = new Blob([dataStr], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'classroom_challenge_set.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importItemsJSON(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!Array.isArray(imported) || imported.length < 4) {
+        alert("Invalid JSON file. Please provide an array with at least 4 vocabulary/sentence items.");
+        return;
+      }
+      GAME_ITEMS = imported.map((entry, idx) => ({
+        id: entry.id || ('imp_' + idx + '_' + Date.now()),
+        name: String(entry.name || entry.word || entry.sentence || 'Item ' + (idx + 1)),
+        official: String(entry.official || entry.hint || entry.name || entry.word || ''),
+        img: String(entry.img || entry.image || '')
+      }));
+      saveItemsToStorage();
+      renderItemBankList();
+      alert(`Loaded ${GAME_ITEMS.length} items successfully!`);
+    } catch (err) {
+      alert("Could not parse JSON file.");
+    }
+    event.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+/* ==========================================================================
+   6. TIMERS
+   ========================================================================== */
+function startTimer(duration, onTick, onComplete) {
+  stopTimer();
+  gameState.timeRemaining = duration;
+  gameState.startTime = Date.now();
+  onTick(gameState.timeRemaining);
+
+  gameState.timerId = setInterval(() => {
+    gameState.timeRemaining--;
+    onTick(gameState.timeRemaining);
+
+    if (gameState.timeRemaining <= 0) {
+      stopTimer();
+      onComplete();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (gameState.timerId) {
+    clearInterval(gameState.timerId);
+    gameState.timerId = null;
+  }
+}
+
+function getElapsedSeconds() {
+  return Math.round((Date.now() - gameState.startTime) / 1000);
+}
+
+/* ==========================================================================
+   7. HELPER UTILITIES
+   ========================================================================== */
+function getRandomItem(array, excludeItem = null) {
+  const filtered = array.filter(item => item !== excludeItem);
+  const pool = filtered.length > 0 ? filtered : array;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildRandomizedSequence(count, excludeFirst = null) {
+  const seq = [];
+  let prev = excludeFirst;
+  while (seq.length < count) {
+    let batch = shuffleArray(GAME_ITEMS);
+    if (prev && batch.length > 1 && batch[0].name === prev.name) {
+      [batch[0], batch[1]] = [batch[1], batch[0]];
+    }
+    for (const item of batch) {
+      if (seq.length < count) {
+        seq.push(item);
+        prev = item;
+      }
+    }
+  }
+  return seq;
+}
+
+function generateOptions(correctItem) {
+  const options = [correctItem];
+  const uniqueNames = new Set([correctItem.name]);
+  let safety = 0;
+  while (options.length < 4 && safety < 100) {
+    safety++;
+    const randomC = GAME_ITEMS[Math.floor(Math.random() * GAME_ITEMS.length)];
+    if (!uniqueNames.has(randomC.name)) {
+      uniqueNames.add(randomC.name);
+      options.push(randomC);
+    }
+  }
+  return shuffleArray(options);
+}
+
+function renderVisualPrompt(containerEl, item) {
+  if (item.img) {
+    containerEl.innerHTML = `<img src="${item.img}" alt="${escapeHtml(item.name)}">`;
+  } else {
+    containerEl.innerHTML = `<div class="text-prompt-box">${escapeHtml(item.official || item.name)}</div>`;
+  }
+}
+
+/* ==========================================================================
+   8. GAME A — WORD RECOGNITION CHALLENGE
+   ========================================================================== */
+function startGameA() {
+  playSound('click');
+  gameState.activeGame = 'A';
+  gameState.gameA = {
+    qIndex: 0,
+    score: 0,
+    correctCount: 0,
+    fastCount: 0,
+    totalTimeUsed: 0,
+    currentItem: null,
+    history: []
+  };
+  document.getElementById('game-a-rank-box').style.display = 'flex';
+  document.getElementById('game-a-student-name').value = '';
+  showScreen('screen-game-a');
+  nextQuestionGameA();
+}
+
+function nextQuestionGameA() {
+  playSound('click');
+  if (gameState.gameA.qIndex >= 10) {
+    showGameAFinal();
+    return;
+  }
+
+  gameState.gameA.qIndex++;
+  document.getElementById('game-a-q-count').textContent = `${gameState.gameA.qIndex} / 10`;
+  document.getElementById('game-a-score').textContent = gameState.gameA.score;
+  document.getElementById('game-a-feedback').innerHTML = '';
+  document.getElementById('game-a-next-btn').disabled = true;
+
+  const lastItem = gameState.gameA.history[gameState.gameA.history.length - 1];
+  const item = getRandomItem(GAME_ITEMS, lastItem);
+  gameState.gameA.currentItem = item;
+  gameState.gameA.history.push(item);
+
+  renderVisualPrompt(document.getElementById('game-a-flag-box'), item);
+
+  const options = generateOptions(item);
+  const optionsGrid = document.getElementById('game-a-options');
+  optionsGrid.innerHTML = '';
+
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.dataset.itemName = opt.name;
+    btn.innerHTML = `<span>${escapeHtml(opt.name)}</span><span class="sub-text">${opt.official && opt.official !== opt.name ? escapeHtml(opt.official) : ''}</span>`;
+    btn.onclick = () => handleGameAAnswer(opt, btn);
+    optionsGrid.appendChild(btn);
+  });
+
+  startTimer(config.gameATimer, 
+    (timeLeft) => {
+      document.getElementById('game-a-timer').textContent = timeLeft;
+    }, 
+    () => {
+      handleGameATimeout();
+    }
+  );
+}
+
+function handleGameAAnswer(selectedItem, btnElement) {
+  stopTimer();
+  const timeTaken = getElapsedSeconds();
+  gameState.gameA.totalTimeUsed += timeTaken;
+
+  const buttons = document.querySelectorAll('#game-a-options .option-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = selectedItem.name === gameState.gameA.currentItem.name;
+  const feedbackEl = document.getElementById('game-a-feedback');
+
+  if (isCorrect) {
+    gameState.gameA.correctCount++;
+    const isFast = timeTaken <= 3;
+    const points = isFast ? 3 : 2;
+    gameState.gameA.score += points;
+
+    btnElement.classList.add('correct');
+
+    if (isFast) {
+      gameState.gameA.fastCount++;
+      playSound('fast');
+      speakVoice("Fast! Excellent!");
+      feedbackEl.innerHTML = `<span class="badge-fast">⚡ Fast!</span> ⭐ Excellent! +3 Points!`;
+    } else {
+      playSound('correct');
+      speakVoice("Good job!");
+      feedbackEl.innerHTML = `⭐ Good job! +2 Points!`;
+    }
+  } else {
+    playSound('wrong');
+    speakVoice("Not quite!");
+    btnElement.classList.add('wrong');
+    buttons.forEach(b => {
+      if (b.dataset.itemName === gameState.gameA.currentItem.name) {
+        b.classList.add('correct');
+      }
+    });
+    feedbackEl.innerHTML = `❌ Not quite! The answer is <u style="margin-left:8px;">${escapeHtml(gameState.gameA.currentItem.name)}</u>.`;
+  }
+
+  document.getElementById('game-a-score').textContent = gameState.gameA.score;
+  document.getElementById('game-a-next-btn').disabled = false;
+}
+
+function handleGameATimeout() {
+  gameState.gameA.totalTimeUsed += config.gameATimer;
+  playSound('wrong');
+  speakVoice("Time's up!");
+
+  const buttons = document.querySelectorAll('#game-a-options .option-btn');
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.itemName === gameState.gameA.currentItem.name) {
+      b.classList.add('correct');
+    }
+  });
+
+  document.getElementById('game-a-feedback').innerHTML = `⏰ Time's up! The answer is <u>${escapeHtml(gameState.gameA.currentItem.name)}</u>.`;
+  document.getElementById('game-a-next-btn').disabled = false;
+}
+
+function showGameAFinal() {
+  showScreen('screen-game-a-final');
+  triggerConfetti();
+
+  document.getElementById('game-a-final-correct').textContent = `${gameState.gameA.correctCount} / 10`;
+  document.getElementById('game-a-final-points').textContent = gameState.gameA.score;
+  document.getElementById('game-a-final-fast').textContent = gameState.gameA.fastCount;
+  
+  const mins = Math.floor(gameState.gameA.totalTimeUsed / 60);
+  const secs = gameState.gameA.totalTimeUsed % 60;
+  document.getElementById('game-a-final-time').textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+/* ==========================================================================
+   9. GAME B — SPEAKING CHALLENGE
+   ========================================================================== */
+function startGameB() {
+  playSound('click');
+  gameState.activeGame = 'B';
+  gameState.gameB = {
+    correctCount: 0,
+    attemptedCount: 0,
+    currentItem: null,
+    currentType: null
+  };
+  document.getElementById('game-b-rank-box').style.display = 'flex';
+  document.getElementById('game-b-student-name').value = '';
+  document.getElementById('game-b-correct-count').textContent = '0';
+
+  const instr = document.getElementById('game-b-instruction');
+  if (config.gameBMode === 'picture') {
+    instr.textContent = "Look at the picture. Say the word or sentence!";
+  } else if (config.gameBMode === 'word') {
+    instr.textContent = "Read the word or sentence out loud!";
+  } else {
+    instr.textContent = "Look at the picture or word. Say it out loud!";
+  }
+
+  showScreen('screen-game-b');
+
+  startTimer(config.gameBTimer, 
+    (timeLeft) => {
+      document.getElementById('game-b-timer').textContent = `${timeLeft}s`;
+    }, 
+    () => {
+      showGameBFinal();
+    }
+  );
+
+  nextItemGameB();
+}
+
+function nextItemGameB() {
+  playSound('click');
+  document.getElementById('game-b-feedback').innerHTML = '';
+  document.getElementById('game-b-btn-correct').disabled = false;
+  document.getElementById('game-b-btn-wrong').disabled = false;
+  document.getElementById('game-b-btn-next').disabled = true;
+
+  const item = getRandomItem(GAME_ITEMS, gameState.gameB.currentItem);
+  let type = 'word';
+
+  if (config.gameBMode === 'picture' && item.img) {
+    type = 'picture';
+  } else if (config.gameBMode === 'word') {
+    type = 'word';
+  } else {
+    type = (item.img && Math.random() > 0.5) ? 'picture' : 'word';
+  }
+
+  gameState.gameB.currentItem = item;
+  gameState.gameB.currentType = type;
+
+  const card = document.getElementById('game-b-card');
+  if (type === 'picture' && item.img) {
+    card.innerHTML = `<div class="flag-container large"><img src="${item.img}" alt="${escapeHtml(item.name)}"></div>`;
+  } else {
+    card.innerHTML = `<div class="flashcard-text">${escapeHtml(item.name)}</div>`;
+  }
+}
+
+function handleGameBAnswer(isCorrect) {
+  gameState.gameB.attemptedCount++;
+  document.getElementById('game-b-btn-correct').disabled = true;
+  document.getElementById('game-b-btn-wrong').disabled = true;
+  document.getElementById('game-b-btn-next').disabled = false;
+
+  const feedbackEl = document.getElementById('game-b-feedback');
+
+  if (isCorrect) {
+    gameState.gameB.correctCount++;
+    playSound('correct');
+    speakVoice("Good job!");
+    feedbackEl.innerHTML = `<span style="color:var(--success)">⭐ +1 Correct!</span>`;
+  } else {
+    playSound('wrong');
+    speakVoice("Let's try the next one!");
+    feedbackEl.innerHTML = `<span style="color:var(--danger)">Let's try the next one!</span>`;
+  }
+
+  document.getElementById('game-b-correct-count').textContent = gameState.gameB.correctCount;
+}
+
+function showGameBFinal() {
+  showScreen('screen-game-b-final');
+  triggerConfetti();
+
+  const correct = gameState.gameB.correctCount;
+  const attempted = gameState.gameB.attemptedCount;
+  const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+  document.getElementById('game-b-final-time').textContent = `${config.gameBTimer}s`;
+  document.getElementById('game-b-final-correct').textContent = correct;
+  document.getElementById('game-b-final-attempted').textContent = attempted;
+  document.getElementById('game-b-final-accuracy').textContent = `${accuracy}%`;
+}
+
+/* ==========================================================================
+   10. SIMULTANEOUS SPLIT-SCREEN 2-PLAYER DUO CHALLENGE
+   ========================================================================== */
+function stopAllDuoTimers() {
+  ['A', 'B'].forEach(side => {
+    const p = gameState.duo[side];
+    if (p.timerId) {
+      clearInterval(p.timerId);
+      p.timerId = null;
+    }
+    if (p.nextTimeoutId) {
+      clearTimeout(p.nextTimeoutId);
+      p.nextTimeoutId = null;
+    }
+  });
+}
+
+function showTeamSetup() {
+  playSound('click');
+  showScreen('screen-team-setup');
+}
+
+function startTeamGame() {
+  playSound('click');
+  gameState.activeGame = 'TEAM';
+  const nameA = document.getElementById('team-a-name-input').value.trim() || "Player 1";
+  const nameB = document.getElementById('team-b-name-input').value.trim() || "Player 2";
+  const totalQ = parseInt(document.getElementById('team-setup-questions').value);
+  config.teamTimer = parseInt(document.getElementById('team-setup-timer').value);
+
+  // Build independent randomized question sequences so players never see the same question at the same time
+  const queueA = buildRandomizedSequence(totalQ);
+  const queueB = buildRandomizedSequence(totalQ, queueA[0]);
+
+  gameState.duo = {
+    totalQuestions: totalQ,
+    A: {
+      name: nameA,
+      score: 0,
+      correct: 0,
+      fast: 0,
+      qIndex: 0,
+      queue: queueA,
+      currentItem: null,
+      locked: false,
+      finished: false,
+      timerId: null,
+      nextTimeoutId: null,
+      timeLeft: config.teamTimer,
+      qStartTime: 0
+    },
+    B: {
+      name: nameB,
+      score: 0,
+      correct: 0,
+      fast: 0,
+      qIndex: 0,
+      queue: queueB,
+      currentItem: null,
+      locked: false,
+      finished: false,
+      timerId: null,
+      nextTimeoutId: null,
+      timeLeft: config.teamTimer,
+      qStartTime: 0
+    }
+  };
+
+  document.getElementById('display-team-a-name').textContent = nameA;
+  document.getElementById('display-team-b-name').textContent = nameB;
+  document.getElementById('display-team-a-score').textContent = '0';
+  document.getElementById('display-team-b-score').textContent = '0';
+  document.getElementById('duo-done-a').classList.remove('visible');
+  document.getElementById('duo-done-b').classList.remove('visible');
+
+  showScreen('screen-team-game');
+  loadDuoQuestion('A');
+  loadDuoQuestion('B');
+}
+
+function loadDuoQuestion(side) {
+  const p = gameState.duo[side];
+  const sideLower = side.toLowerCase();
+
+  if (p.timerId) {
+    clearInterval(p.timerId);
+    p.timerId = null;
+  }
+
+  if (p.qIndex >= gameState.duo.totalQuestions) {
+    finishDuoPlayer(side);
+    return;
+  }
+
+  const item = p.queue[p.qIndex];
+  p.qIndex++;
+  p.currentItem = item;
+  p.locked = false;
+  p.timeLeft = config.teamTimer;
+  p.qStartTime = Date.now();
+
+  document.getElementById(`duo-q-${sideLower}`).textContent = `${p.qIndex}/${gameState.duo.totalQuestions}`;
+  document.getElementById(`duo-timer-${sideLower}`).textContent = p.timeLeft;
+  document.getElementById(`duo-feedback-${sideLower}`).innerHTML = '';
+
+  renderVisualPrompt(document.getElementById(`duo-flag-${sideLower}`), item);
+
+  const options = generateOptions(item);
+  const grid = document.getElementById(`duo-options-${sideLower}`);
+  grid.innerHTML = '';
+
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'duo-option-btn';
+    btn.dataset.itemName = opt.name;
+    btn.innerHTML = `<span>${escapeHtml(opt.name)}</span>`;
+
+    // Instant, multi-touch safe pointerdown handler for simultaneous tapping on ViewBoard/tablets
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      handleDuoAnswer(side, opt, btn);
+    });
+
+    // Keyboard accessibility fallback
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleDuoAnswer(side, opt, btn);
+      }
+    });
+
+    grid.appendChild(btn);
+  });
+
+  p.timerId = setInterval(() => {
+    p.timeLeft--;
+    document.getElementById(`duo-timer-${sideLower}`).textContent = p.timeLeft;
+    if (p.timeLeft <= 0) {
+      clearInterval(p.timerId);
+      p.timerId = null;
+      handleDuoTimeout(side);
+    }
+  }, 1000);
+}
+
+function handleDuoAnswer(side, selectedItem, btnElement) {
+  const p = gameState.duo[side];
+  if (p.locked || p.finished) return;
+  p.locked = true;
+
+  if (p.timerId) {
+    clearInterval(p.timerId);
+    p.timerId = null;
+  }
+
+  const sideLower = side.toLowerCase();
+  const timeTaken = Math.round((Date.now() - p.qStartTime) / 1000);
+  const buttons = document.querySelectorAll(`#duo-options-${sideLower} .duo-option-btn`);
+  buttons.forEach(b => b.disabled = true);
+
+  const isCorrect = selectedItem.name === p.currentItem.name;
+  const feedbackEl = document.getElementById(`duo-feedback-${sideLower}`);
+
+  if (isCorrect) {
+    p.correct++;
+    const isFast = timeTaken <= 3;
+    const points = isFast ? 3 : 2;
+    p.score += points;
+    btnElement.classList.add('correct');
+
+    if (isFast) {
+      p.fast++;
+      playSound('fast');
+      feedbackEl.innerHTML = `<span class="badge-fast">⚡ Fast!</span> <span style="color:var(--success);">+3 pts</span>`;
+    } else {
+      playSound('correct');
+      feedbackEl.innerHTML = `<span style="color:var(--success);">⭐ Correct! +2 pts</span>`;
+    }
+  } else {
+    playSound('wrong');
+    btnElement.classList.add('wrong');
+    buttons.forEach(b => {
+      if (b.dataset.itemName === p.currentItem.name) {
+        b.classList.add('correct');
+      }
+    });
+    feedbackEl.innerHTML = `<span style="color:var(--danger);">❌ ${escapeHtml(p.currentItem.name)}</span>`;
+  }
+
+  document.getElementById(`display-team-${sideLower}-score`).textContent = p.score;
+
+  // Automatically advance this player's screen after brief visual confirmation
+  p.nextTimeoutId = setTimeout(() => {
+    loadDuoQuestion(side);
+  }, 850);
+}
+
+function handleDuoTimeout(side) {
+  const p = gameState.duo[side];
+  if (p.locked || p.finished) return;
+  p.locked = true;
+
+  const sideLower = side.toLowerCase();
+  playSound('wrong');
+
+  const buttons = document.querySelectorAll(`#duo-options-${sideLower} .duo-option-btn`);
+  buttons.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.itemName === p.currentItem.name) {
+      b.classList.add('correct');
+    }
+  });
+
+  document.getElementById(`duo-feedback-${sideLower}`).innerHTML = `<span style="color:var(--warning);">⏰ Time's up! (${escapeHtml(p.currentItem.name)})</span>`;
+
+  p.nextTimeoutId = setTimeout(() => {
+    loadDuoQuestion(side);
+  }, 850);
+}
+
+function finishDuoPlayer(side) {
+  const p = gameState.duo[side];
+  const sideLower = side.toLowerCase();
+  p.finished = true;
+
+  document.getElementById(`duo-done-title-${sideLower}`).textContent = `${p.name} Finished!`;
+  document.getElementById(`duo-done-score-${sideLower}`).textContent = `Score: ${p.score} pts (${p.correct}/${gameState.duo.totalQuestions} correct)`;
+  document.getElementById(`duo-done-${sideLower}`).classList.add('visible');
+
+  if (gameState.duo.A.finished && gameState.duo.B.finished) {
+    setTimeout(() => {
+      showTeamFinal();
+    }, 650);
+  }
+}
+
+function showTeamFinal() {
+  stopAllDuoTimers();
+  showScreen('screen-team-final');
+  triggerConfetti();
+
+  const pA = gameState.duo.A;
+  const pB = gameState.duo.B;
+
+  document.getElementById('final-team-a-name').textContent = pA.name;
+  document.getElementById('final-team-a-score').textContent = pA.score;
+  document.getElementById('final-team-b-name').textContent = pB.name;
+  document.getElementById('final-team-b-score').textContent = pB.score;
+
+  const announce = document.getElementById('team-winner-announcement');
+  if (pA.score > pB.score) {
+    announce.textContent = `🏆 ${pA.name} Wins! 🏆`;
+    announce.style.color = 'var(--team-a)';
+    speakVoice(`${pA.name} wins!`);
+  } else if (pB.score > pA.score) {
+    announce.textContent = `🏆 ${pB.name} Wins! 🏆`;
+    announce.style.color = 'var(--team-b)';
+    speakVoice(`${pB.name} wins!`);
+  } else {
+    announce.textContent = `🤝 It's a Tie! 🤝`;
+    announce.style.color = 'var(--warning)';
+    speakVoice("It's a tie!");
+  }
+
+  document.getElementById('final-team-correct-stats').textContent = `${pA.name}: ${pA.correct} | ${pB.name}: ${pB.correct}`;
+  document.getElementById('final-team-fast-stats').textContent = `${pA.name}: ${pA.fast} | ${pB.name}: ${pB.fast}`;
+}
+
+/* ==========================================================================
+   11. LEADERBOARD & RANKING SYSTEM
+   ========================================================================== */
+let currentLeaderboardTab = 'A';
+
+function getLeaderboardData() {
+  try {
+    const raw = localStorage.getItem('vocab_challenge_leaderboard_v1');
+    return raw ? JSON.parse(raw) : { A: [], B: [] };
+  } catch (e) {
+    return { A: [], B: [] };
+  }
+}
+
+function saveLeaderboardData(data) {
+  try {
+    localStorage.setItem('vocab_challenge_leaderboard_v1', JSON.stringify(data));
+  } catch (e) {}
+}
+
+function submitScoreToLeaderboard(mode) {
+  const inputEl = document.getElementById(mode === 'A' ? 'game-a-student-name' : 'game-b-student-name');
+  const studentName = inputEl.value.trim();
+  if (!studentName) {
+    alert("Please type your name first!");
+    return;
+  }
+
+  const lb = getLeaderboardData();
+  if (mode === 'A') {
+    lb.A.push({
+      name: studentName,
+      primaryVal: gameState.gameA.score,
+      primaryLabel: `${gameState.gameA.score} pts`,
+      details: `${gameState.gameA.correctCount}/10 correct • ${gameState.gameA.fastCount} fast`,
+      timestamp: Date.now()
+    });
+    lb.A.sort((a, b) => b.primaryVal - a.primaryVal || a.timestamp - b.timestamp);
+    lb.A = lb.A.slice(0, 10);
+    document.getElementById('game-a-rank-box').style.display = 'none';
+  } else if (mode === 'B') {
+    const correct = gameState.gameB.correctCount;
+    const attempted = gameState.gameB.attemptedCount;
+    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+    lb.B.push({
+      name: studentName,
+      primaryVal: correct,
+      primaryLabel: `${correct} spoken`,
+      details: `${accuracy}% accuracy (${attempted} tried)`,
+      timestamp: Date.now()
+    });
+    lb.B.sort((a, b) => b.primaryVal - a.primaryVal || a.timestamp - b.timestamp);
+    lb.B = lb.B.slice(0, 10);
+    document.getElementById('game-b-rank-box').style.display = 'none';
+  }
+
+  saveLeaderboardData(lb);
+  playSound('fast');
+  openLeaderboard(mode);
+}
+
+function openLeaderboard(tab = 'A') {
+  playSound('click');
+  showScreen('screen-leaderboard');
+  renderLeaderboard(tab);
+}
+
+function renderLeaderboard(tab) {
+  currentLeaderboardTab = tab;
+  document.getElementById('tab-lb-a').className = tab === 'A' ? 'btn btn-primary' : 'btn';
+  document.getElementById('tab-lb-b').className = tab === 'B' ? 'btn btn-primary' : 'btn';
+
+  const lb = getLeaderboardData();
+  const list = lb[tab] || [];
+  const tbody = document.getElementById('leaderboard-tbody');
+  tbody.innerHTML = '';
+
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:24px;">No scores recorded yet. Play a round and type your name!</td></tr>`;
+    return;
+  }
+
+  list.forEach((entry, idx) => {
+    const medal = idx === 0 ? '🥇 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : `#${idx + 1}`;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${medal}</td>
+      <td style="font-weight:700;">${escapeHtml(entry.name)}</td>
+      <td style="color:var(--secondary); font-weight:700;">${escapeHtml(entry.primaryLabel)}</td>
+      <td style="color:var(--text-muted); font-size:0.9rem;">${escapeHtml(entry.details)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function clearLeaderboard() {
+  saveLeaderboardData({ A: [], B: [] });
+  renderLeaderboard(currentLeaderboardTab);
+  playSound('click');
+}
+
+/* ==========================================================================
+   12. CONFETTI ANIMATION SYSTEM
+   ========================================================================== */
+function triggerConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const particles = Array.from({length: 80}, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    size: Math.random() * 10 + 5,
+    color: ['#4361ee', '#4cc9f0', '#2ec4b6', '#ffb703', '#e63946'][Math.floor(Math.random() * 5)],
+    vx: (Math.random() - 0.5) * 4,
+    vy: Math.random() * 4 + 2,
+    rotation: Math.random() * 360,
+    vRot: (Math.random() - 0.5) * 5
+  }));
+
+  let animationFrame;
+  let startTime = Date.now();
+
+  function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rotation += p.vRot;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotation * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    });
+
+    if (Date.now() - startTime < 3500) {
+      animationFrame = requestAnimationFrame(render);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      cancelAnimationFrame(animationFrame);
+    }
+  }
+
+  render();
+}
+
+// Initialize saved settings and vocabulary set on load
+loadPersistedData();
+</script>
+</body>
+</html>
